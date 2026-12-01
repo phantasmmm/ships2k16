@@ -1,0 +1,2040 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHIPS2016 — Портфолио дизайнера</title>
+
+    <!-- Шрифты Google Fonts с полной поддержкой кириллицы: Unbounded + Onest + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&family=Onest:wght@300;400;500&family=Unbounded:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. ДИЗАЙН-ТОКЕНЫ И БАЗОВЫЕ СТИЛИ
+           ========================================================= */
+        :root {
+            --bg-obsidian: #070707;
+            --bg-surface: #101010;
+            --bg-elevated: #161616;
+            --text-ivory: #F5F5F5;
+            --text-muted: #8A8A8A;
+            --border-hairline: rgba(255, 255, 255, 0.10);
+            --border-hover: rgba(255, 255, 255, 0.32);
+            --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+            --font-display: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --container-max: 1280px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-obsidian);
+            color: var(--text-ivory);
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: var(--text-ivory);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::selection {
+            background: var(--text-ivory);
+            color: var(--bg-obsidian);
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-obsidian);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(245, 245, 245, 0.18);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 245, 245, 0.35);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           2. АТМОСФЕРНЫЙ ШУМ И МЯГКОЕ СВЕЧЕНИЕ КУРСОРА
+           ========================================================= */
+        .ambient-grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        .ambient-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 640px;
+            height: 640px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0) 68%);
+            pointer-events: none;
+            z-index: 0;
+            transform: translate3d(-50%, -50%, 0);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            will-change: transform;
+        }
+
+        /* =========================================================
+           3. ШАПКА И НАВИГАЦИЯ
+           ========================================================= */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            height: 76px;
+            background: rgba(7, 7, 7, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .header-inner {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            height: 100%;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-btn {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-ivory);
+            padding: 8px 0;
+            transition: opacity 0.3s var(--ease-silk), letter-spacing 0.4s var(--ease-silk);
+        }
+
+        .brand-btn:hover {
+            opacity: 0.78;
+            letter-spacing: 0.2em;
+        }
+
+        .nav-list {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-btn {
+            position: relative;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 8px 0;
+            transition: color 0.35s var(--ease-silk);
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--text-ivory);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.45s var(--ease-silk);
+        }
+
+        .nav-btn:hover,
+        .nav-btn.is-active {
+            color: var(--text-ivory);
+        }
+
+        .nav-btn:hover::after,
+        .nav-btn.is-active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* =========================================================
+           4. ОСНОВНОЙ КОНТЕЙНЕР И ПЕРЕХОДЫ СТРАНИЦ
+           ========================================================= */
+        .site-main {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 118px 24px 72px;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-view {
+            transition: opacity 0.35s var(--ease-silk), transform 0.35s var(--ease-silk), filter 0.35s var(--ease-silk);
+        }
+
+        .page-view.is-hidden {
+            display: none;
+        }
+
+        .page-view.is-leaving {
+            opacity: 0;
+            transform: translateY(-14px);
+            filter: blur(4px);
+            pointer-events: none;
+        }
+
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .page-view.is-entering {
+            animation: pageEnter 0.75s var(--ease-silk) forwards;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.8s var(--ease-silk), transform 0.8s var(--ease-silk);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           5. СТРАНИЦА 1: ГАЛЕРЕЯ (ИНТЕРАКТИВНАЯ 3D-КАРУСЕЛЬ)
+           ========================================================= */
+        .gallery-hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .display-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 4.1vw, 3.35rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--text-ivory);
+        }
+
+        .display-title em {
+            font-style: normal;
+            font-weight: 400;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(245, 245, 245, 0.74);
+            letter-spacing: -0.02em;
+        }
+
+        /* 3D-карусель фотографий */
+        .carousel-viewport {
+            position: relative;
+            width: 100%;
+            height: clamp(320px, 52vh, 470px);
+            overflow: hidden;
+            perspective: 1400px;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+        }
+
+        .carousel-viewport.is-dragging {
+            cursor: grabbing;
+        }
+
+        .carousel-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 14px;
+            overflow: hidden;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            box-shadow: 0 24px 56px rgba(0, 0, 0, 0.58);
+            cursor: pointer;
+            outline: none;
+            will-change: transform, opacity, filter;
+            transition: border-color 0.4s var(--ease-silk), box-shadow 0.4s var(--ease-silk);
+        }
+
+        .carousel-card.is-center {
+            border-color: rgba(245, 245, 245, 0.34);
+            box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+
+        .carousel-card:focus-visible {
+            border-color: var(--text-ivory);
+        }
+
+        .carousel-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            transition: transform 0.7s var(--ease-silk);
+        }
+
+        .carousel-card.is-center:hover img {
+            transform: scale(1.035);
+        }
+
+        .carousel-controls {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .carousel-nav-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .carousel-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-ivory);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s var(--ease-silk), color 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk), transform 0.2s var(--ease-silk);
+        }
+
+        .carousel-nav-btn:hover {
+            background: var(--text-ivory);
+            color: var(--bg-obsidian);
+            border-color: var(--text-ivory);
+        }
+
+        .carousel-nav-btn:active {
+            transform: scale(0.93);
+        }
+
+        .carousel-counter {
+            min-width: 78px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0.16em;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 160px;
+            max-width: 460px;
+            flex-wrap: wrap;
+        }
+
+        .carousel-dot {
+            width: 14px;
+            height: 18px;
+            border-radius: 999px;
+            background: rgba(245, 245, 245, 0.18);
+            padding: 8px 0;
+            background-clip: content-box;
+            transition: width 0.4s var(--ease-silk), background-color 0.4s var(--ease-silk);
+        }
+
+        .carousel-dot:hover {
+            background-color: rgba(245, 245, 245, 0.5);
+        }
+
+        .carousel-dot.is-active {
+            width: 30px;
+            background-color: var(--text-ivory);
+        }
+
+        .carousel-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .wheel-icon {
+            position: relative;
+            width: 14px;
+            height: 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 245, 245, 0.35);
+            flex-shrink: 0;
+        }
+
+        .wheel-icon::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            width: 2px;
+            height: 5px;
+            border-radius: 999px;
+            background: var(--text-ivory);
+            transform: translateX(-50%);
+            animation: wheelPulse 1.8s var(--ease-silk) infinite;
+        }
+
+        @keyframes wheelPulse {
+            0%, 100% {
+                transform: translate(-50%, 0);
+                opacity: 0.9;
+            }
+            60% {
+                transform: translate(-50%, 6px);
+                opacity: 0.25;
+            }
+        }
+
+        /* =========================================================
+           6. СТРАНИЦА 2: О ДИЗАЙНЕРЕ
+           ========================================================= */
+        .about-grid {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            gap: clamp(48px, 8vw, 112px);
+            align-items: start;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .vertical-hashtag-wrap {
+            position: sticky;
+            top: 120px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 6px;
+            user-select: none;
+        }
+
+        .vertical-hashtag {
+            font-family: var(--font-display);
+            font-size: clamp(3.8rem, 7.2vw, 6.6rem);
+            font-weight: 600;
+            line-height: 0.92;
+            letter-spacing: 0.03em;
+            color: var(--text-ivory);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            opacity: 0.94;
+            transition: opacity 0.55s var(--ease-silk), letter-spacing 0.7s var(--ease-silk);
+        }
+
+        .vertical-hashtag:hover {
+            opacity: 1;
+            letter-spacing: 0.08em;
+        }
+
+        .hashtag-symbol {
+            font-style: normal;
+            font-weight: 400;
+            font-size: 0.88em;
+            color: transparent;
+            -webkit-text-stroke: 1.25px rgba(245, 245, 245, 0.44);
+            transition: -webkit-text-stroke-color 0.55s var(--ease-silk);
+        }
+
+        .vertical-hashtag:hover .hashtag-symbol {
+            -webkit-text-stroke-color: rgba(245, 245, 245, 0.9);
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .bio-text {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            font-family: var(--font-sans);
+            font-size: 15.5px;
+            font-weight: 300;
+            line-height: 1.82;
+            letter-spacing: 0.005em;
+            color: var(--text-muted);
+            max-width: 580px;
+        }
+
+        .bio-text strong {
+            font-family: var(--font-mono);
+            font-size: 0.94em;
+            color: var(--text-ivory);
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+
+        .contacts-block {
+            border-top: 1px solid var(--border-hairline);
+            padding-top: 32px;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-hairline);
+            transition: border-color 0.35s var(--ease-silk);
+        }
+
+        .contact-row:hover {
+            border-bottom-color: var(--border-hover);
+        }
+
+        .contact-key {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .contact-val {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-sans);
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            color: var(--text-ivory);
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-val:hover {
+            opacity: 0.8;
+        }
+
+        .contact-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            color: var(--text-muted);
+            transition: border-color 0.3s var(--ease-silk), color 0.3s var(--ease-silk), background-color 0.3s var(--ease-silk), transform 0.2s var(--ease-silk);
+        }
+
+        .copy-icon-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--text-ivory);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .copy-icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        .arrow-diag {
+            display: inline-block;
+            transition: transform 0.35s var(--ease-silk);
+        }
+
+        .contact-row:hover .arrow-diag,
+        .pinterest-card:hover .arrow-diag {
+            transform: translate(3px, -3px);
+        }
+
+        .pinterest-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 26px 28px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.01) 100%);
+            overflow: hidden;
+            transition: background-color 0.45s var(--ease-silk), color 0.45s var(--ease-silk), border-color 0.45s var(--ease-silk), transform 0.45s var(--ease-silk);
+        }
+
+        .pinterest-card:hover {
+            background: var(--text-ivory);
+            color: var(--bg-obsidian);
+            border-color: var(--text-ivory);
+            transform: translateY(-2px);
+        }
+
+        .pinterest-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .pinterest-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-obsidian);
+            color: var(--text-ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.45s var(--ease-silk);
+        }
+
+        .pinterest-card:hover .pinterest-icon-box {
+            transform: scale(1.06);
+        }
+
+        .pinterest-title {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            margin-bottom: 5px;
+        }
+
+        .pinterest-desc {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--text-muted);
+            transition: color 0.45s var(--ease-silk);
+        }
+
+        .pinterest-card:hover .pinterest-desc {
+            color: rgba(7, 7, 7, 0.72);
+        }
+
+        .pinterest-arrow {
+            font-size: 20px;
+            flex-shrink: 0;
+            color: var(--text-muted);
+            transition: color 0.45s var(--ease-silk), transform 0.35s var(--ease-silk);
+        }
+
+        .pinterest-card:hover .pinterest-arrow {
+            color: var(--bg-obsidian);
+        }
+
+        /* =========================================================
+           7. ФУТЕР
+           ========================================================= */
+        .site-footer {
+            position: relative;
+            z-index: 2;
+            border-top: 1px solid var(--border-hairline);
+            padding: 28px 24px;
+        }
+
+        .footer-inner {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           8. ПОЛНОЭКРАННЫЙ ЛАЙТБОКС
+           ========================================================= */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(5, 5, 5, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s var(--ease-silk);
+        }
+
+        .lightbox.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-stage {
+            position: relative;
+            max-width: min(86vw, 820px);
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.45s var(--ease-silk);
+        }
+
+        .lightbox.is-open .lightbox-stage {
+            transform: scale(1) translateY(0);
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 76vh;
+            border-radius: 12px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-surface);
+            object-fit: contain;
+            display: block;
+            transition: opacity 0.25s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .lightbox-counter {
+            margin-top: 18px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .lb-btn {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            background: rgba(16, 16, 16, 0.85);
+            color: var(--text-ivory);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s var(--ease-silk), color 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk), transform 0.25s var(--ease-silk);
+            z-index: 65;
+        }
+
+        .lb-btn:hover {
+            background: var(--text-ivory);
+            color: var(--bg-obsidian);
+            border-color: var(--text-ivory);
+        }
+
+        .lb-btn:active {
+            transform: scale(0.94);
+        }
+
+        .lb-close {
+            top: 24px;
+            right: 24px;
+        }
+
+        .lb-prev {
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-next {
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* =========================================================
+           9. ТОСТ-УВЕДОМЛЕНИЕ
+           ========================================================= */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translate(-50%, 16px);
+            z-index: 80;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: var(--text-ivory);
+            color: var(--bg-obsidian);
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            transition: opacity 0.35s var(--ease-silk), transform 0.35s var(--ease-silk);
+        }
+
+        .toast.is-visible {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* =========================================================
+           10. КАСТОМНЫЙ КУРСОР (ТОЛЬКО ДЛЯ ДЕСКТОПА)
+           ========================================================= */
+        .cursor-dot,
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cursor-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--text-ivory);
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-ring {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid rgba(245, 245, 245, 0.34);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s var(--ease-silk), height 0.3s var(--ease-silk), border-color 0.3s var(--ease-silk), background-color 0.3s var(--ease-silk), opacity 0.3s ease;
+        }
+
+        .cursor-ring.is-hover {
+            width: 50px;
+            height: 50px;
+            border-color: rgba(245, 245, 245, 0.72);
+            background-color: rgba(245, 245, 245, 0.05);
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            .cursor-dot, .cursor-ring, .ambient-glow {
+                display: none !important;
+            }
+        }
+
+        /* =========================================================
+           11. АДАПТИВНОСТЬ И PREFERS-REDUCED-MOTION
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .carousel-viewport {
+                height: clamp(300px, 48vh, 420px);
+            }
+            .about-grid {
+                gap: 44px;
+            }
+            .vertical-hashtag {
+                font-size: clamp(3.2rem, 6.4vw, 4.8rem);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .site-header {
+                height: 68px;
+            }
+            .header-inner {
+                padding: 0 18px;
+            }
+            .nav-list {
+                gap: 20px;
+            }
+            .site-main {
+                padding: 96px 18px 56px;
+            }
+            .display-title em {
+                -webkit-text-stroke-width: 0.85px;
+            }
+            .gallery-hero {
+                margin-bottom: 18px;
+                padding-bottom: 18px;
+            }
+            .carousel-viewport {
+                height: clamp(280px, 46vh, 360px);
+                -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+            }
+            .carousel-controls {
+                justify-content: center;
+                gap: 14px;
+            }
+            .carousel-dots {
+                order: -1;
+                flex-basis: 100%;
+                max-width: 100%;
+            }
+            .carousel-hint {
+                display: none;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .vertical-hashtag-wrap {
+                position: static;
+                justify-content: flex-start;
+                padding-top: 0;
+            }
+            .vertical-hashtag {
+                writing-mode: horizontal-tb;
+                transform: none;
+                font-size: clamp(2.8rem, 12vw, 3.8rem);
+            }
+            .contact-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            .pinterest-card {
+                padding: 20px;
+            }
+            .lb-prev {
+                left: 12px;
+            }
+            .lb-next {
+                right: 12px;
+            }
+            .lb-close {
+                top: 16px;
+                right: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Атмосферные фоновые слои и кастомный курсор -->
+    <div class="ambient-grain" aria-hidden="true"></div>
+    <div id="ambient-glow" class="ambient-glow" aria-hidden="true"></div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- ==================== ШАПКА НАВИГАЦИИ ==================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button type="button" id="brand-home" class="brand-btn" aria-label="На главную — Ships2016">
+                SHIPS2016
+            </button>
+
+            <nav class="nav-list" aria-label="Основная навигация">
+                <button type="button" id="nav-gallery" class="nav-btn is-active" aria-current="page">
+                    Галерея
+                </button>
+                <button type="button" id="nav-about" class="nav-btn">
+                    О дизайнере
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <main class="site-main">
+        <!-- СТРАНИЦА 1: ГАЛЕРЕЯ (3D-КАРУСЕЛЬ) -->
+        <section id="page-gallery" class="page-view container" aria-label="Галерея работ">
+            <div class="gallery-hero reveal">
+                <div>
+                    <p class="eyebrow">Избранные работы</p>
+                    <h1 class="display-title">
+                        Визуальный <em>архив</em>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Интерактивная 3D-карусель (управление колёсиком мыши, перетаскиванием и стрелками) -->
+            <div id="carousel-viewport" class="carousel-viewport reveal" aria-label="Карусель работ">
+                <div id="carousel-stage" class="carousel-stage" aria-live="polite"></div>
+            </div>
+
+            <!-- Минималистичная панель управления каруселью -->
+            <div class="carousel-controls reveal" style="transition-delay: 100ms;">
+                <div class="carousel-nav-group">
+                    <button type="button" id="carousel-prev" class="carousel-nav-btn" aria-label="Предыдущая фотография">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                    <span id="carousel-counter" class="carousel-counter">01 / 16</span>
+                    <button type="button" id="carousel-next" class="carousel-nav-btn" aria-label="Следующая фотография">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="carousel-dots" class="carousel-dots" role="tablist" aria-label="Выбор фотографии"></div>
+
+                <div class="carousel-hint" aria-hidden="true">
+                    <span class="wheel-icon"></span>
+                    <span>Колёсико • Свайп</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- СТРАНИЦА 2: О ДИЗАЙНЕРЕ -->
+        <section id="page-about" class="page-view is-hidden container" aria-label="О дизайнере">
+            <div class="about-grid">
+                <!-- Левая колонка: чистый вертикальный текст #2016 без рамок и фото -->
+                <div class="vertical-hashtag-wrap reveal">
+                    <div class="vertical-hashtag" aria-label="#2016">
+                        <span class="hashtag-symbol">#</span><span>2016</span>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: биография, контакты, Pinterest -->
+                <div class="about-content">
+                    <div class="reveal" style="transition-delay: 80ms;">
+                        <p class="eyebrow">О дизайнере</p>
+                        <h1 class="display-title" style="margin-bottom: 28px;">
+                            Ships<em>2016</em>
+                        </h1>
+                        <div class="bio-text">
+                            <p>
+                                Я тот самый человек, который создал большую часть креатива для комьюнити. В своё время я также занимался дизайном флага для концерта.
+                            </p>
+                            <p>
+                                <strong>#2016</strong> навсегда останется в моём сердце. Хочу выразить огромную благодарность всем, кто до сих пор использует мои работы в качестве аватарок, а некоторые даже набивают татуировки с моими дизайнами. Для меня это действительно многое значит 😉
+                            </p>
+                            <p>
+                                Я никуда не ухожу — впереди ещё много новых, интересных и по-настоящему крутых креативов. Спасибо всем, кто остаётся со мной.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Контакты -->
+                    <div class="contacts-block reveal" style="transition-delay: 150ms;">
+                        <h2 class="section-label">Контакты</h2>
+                        <div class="contact-list">
+                            <div class="contact-row">
+                                <span class="contact-key">Telegram-канал (ТГК)</span>
+                                <div class="contact-actions">
+                                    <a href="https://t.me/true2016" target="_blank" rel="noopener noreferrer" class="contact-val">
+                                        <span>t.me/true2016</span>
+                                        <span class="arrow-diag" aria-hidden="true">↗</span>
+                                    </a>
+                                    <button type="button" class="copy-icon-btn" data-copy="https://t.me/true2016" title="Скопировать ссылку" aria-label="Скопировать ссылку на Telegram-канал">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="contact-row">
+                                <span class="contact-key">Личные сообщения (Личка)</span>
+                                <div class="contact-actions">
+                                    <a href="https://t.me/psychoactivated" target="_blank" rel="noopener noreferrer" class="contact-val">
+                                        <span>t.me/psychoactivated</span>
+                                        <span class="arrow-diag" aria-hidden="true">↗</span>
+                                    </a>
+                                    <button type="button" class="copy-icon-btn" data-copy="https://t.me/psychoactivated" title="Скопировать ссылку" aria-label="Скопировать ссылку на личные сообщения">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Выделенная карточка Pinterest -->
+                    <a
+                        href="https://pin.it/6RdUnULQZ"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="pinterest-card reveal"
+                        style="transition-delay: 220ms;"
+                    >
+                        <div class="pinterest-left">
+                            <div class="pinterest-icon-box" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="pinterest-title">Pinterest — Ships2016</div>
+                                <div class="pinterest-desc">Мудборды, визуальные исследования и вдохновение</div>
+                            </div>
+                        </div>
+                        <span class="pinterest-arrow arrow-diag" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© Ships2016</span>
+            <span>#2016</span>
+        </div>
+    </footer>
+
+    <!-- ==================== ПОЛНОЭКРАННЫЙ ЛАЙТБОКС ==================== -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр фотографии">
+        <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Закрыть">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Предыдущая фотография">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+        </button>
+
+        <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Следующая фотография">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        </button>
+
+        <div class="lightbox-stage" id="lb-stage">
+            <img id="lb-img" class="lightbox-img" src="" alt="">
+            <div id="lb-counter" class="lightbox-counter">01 / 16</div>
+        </div>
+    </div>
+
+    <!-- ==================== ТОСТ-УВЕДОМЛЕНИЕ ==================== -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ==================== АВТОНОМНЫЙ JAVASCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ---------------------------------------------------------
+               1. СПИСОК ФАЙЛОВ ГАЛЕРЕИ И РЕЗЕРВНЫЕ АРТ-РАБОТЫ
+               --------------------------------------------------------- */
+            const EXPECTED_FILENAMES = [
+                '1000047345.jpg', '1000047344.jpg', '1000047343.jpg', '1000047342.jpg',
+                '1000047341.jpg', '1000047340.jpg', '1000047339.jpg', '1000047338.jpg',
+                '1000047337.jpg', '1000047336.jpg', '1000047335.jpg', '1000047334.jpg',
+                '1000047333.jpg', '1000047332.jpg', '1000047331.jpg', '1000047330.jpg'
+            ];
+
+            function svgToDataUri(innerSvg) {
+                const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">${innerSvg}</svg>`;
+                return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+            }
+
+            function buildDefaultArtworks() {
+                const compositions = [
+                    `<rect width="600" height="600" fill="#0B0B0B"/>
+                     <polygon points="0,0 380,0 210,600 0,600" fill="#161616"/>
+                     <polygon points="380,0 445,0 275,600 210,600" fill="#F2F2F2"/>
+                     <rect x="0" y="340" width="600" height="1" fill="rgba(255,255,255,0.18)"/>`,
+                    `<rect width="600" height="600" fill="#0E0E0E"/>
+                     <circle cx="300" cy="300" r="220" fill="none" stroke="#262626" stroke-width="1"/>
+                     <circle cx="300" cy="300" r="165" fill="#151515"/>
+                     <circle cx="300" cy="300" r="105" fill="#F5F5F5"/>
+                     <circle cx="345" cy="300" r="78" fill="#0A0A0A"/>`,
+                    `<rect width="600" height="600" fill="#0A0A0A"/>
+                     <rect x="60" y="60" width="220" height="220" fill="#F4F4F4"/>
+                     <rect x="320" y="60" width="220" height="220" fill="#181818"/>
+                     <rect x="60" y="320" width="220" height="220" fill="#181818"/>
+                     <rect x="320" y="320" width="220" height="220" fill="none" stroke="#F4F4F4" stroke-width="2"/>
+                     <circle cx="430" cy="430" r="56" fill="#F4F4F4"/>`,
+                    `<defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5F5F5"/><stop offset="100%" stop-color="#1A1A1A"/></linearGradient></defs>
+                     <rect width="600" height="600" fill="#090909"/>
+                     <path d="M120 600 L120 260 A180 180 0 0 1 480 260 L480 600 Z" fill="url(#g4)"/>
+                     <path d="M210 600 L210 290 A90 90 0 0 1 390 290 L390 600 Z" fill="#090909"/>`,
+                    `<rect width="600" height="600" fill="#0C0C0C"/>
+                     <rect x="70" y="80" width="46" height="440" fill="#EAEAEA"/>
+                     <rect x="148" y="140" width="46" height="380" fill="#8C8C8C"/>
+                     <rect x="226" y="80" width="110" height="440" fill="#191919"/>
+                     <rect x="368" y="200" width="46" height="320" fill="#F5F5F5"/>
+                     <rect x="446" y="80" width="84" height="440" fill="#2A2A2A"/>`,
+                    `<rect width="600" height="600" fill="#121212"/>
+                     <polygon points="0,0 600,0 600,260 0,440" fill="#F3F3F3"/>
+                     <line x1="0" y1="440" x2="600" y2="260" stroke="#070707" stroke-width="14"/>
+                     <circle cx="170" cy="210" r="64" fill="#0B0B0B"/>`,
+                    `<defs><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#222222"/></linearGradient></defs>
+                     <rect width="600" height="600" fill="#080808"/>
+                     <polygon points="180,110 420,110 420,490 180,490" fill="url(#g7)"/>
+                     <polygon points="420,110 520,180 520,560 420,490" fill="#171717"/>`,
+                    `<rect width="600" height="600" fill="#0B0B0B"/>
+                     <path d="M0 320 Q150 180 300 320 T600 320 L600 600 L0 600 Z" fill="#F4F4F4"/>
+                     <path d="M0 390 Q150 250 300 390 T600 390 L600 600 L0 600 Z" fill="#1B1B1B"/>
+                     <circle cx="440" cy="145" r="42" fill="#F4F4F4"/>`,
+                    `<rect width="600" height="600" fill="#0A0A0A"/>
+                     <g stroke="#F5F5F5" stroke-width="2" opacity="0.85">
+                       <line x1="90" y1="90" x2="510" y2="90"/><line x1="90" y1="130" x2="510" y2="130"/>
+                       <line x1="90" y1="170" x2="510" y2="170"/><line x1="90" y1="210" x2="510" y2="210"/>
+                       <line x1="90" y1="250" x2="510" y2="250"/><line x1="90" y1="290" x2="510" y2="290"/>
+                     </g>
+                     <circle cx="300" cy="300" r="140" fill="#0A0A0A"/>
+                     <circle cx="300" cy="300" r="108" fill="#F5F5F5"/>
+                     <rect x="300" y="192" width="108" height="216" fill="#0A0A0A"/>`,
+                    `<rect width="600" height="600" fill="#0E0E0E"/>
+                     <circle cx="240" cy="300" r="145" fill="#F5F5F5"/>
+                     <circle cx="360" cy="300" r="145" fill="#0E0E0E" stroke="#F5F5F5" stroke-width="2"/>`,
+                    `<rect width="600" height="600" fill="#090909"/>
+                     <rect x="60" y="450" width="480" height="90" fill="#1C1C1C"/>
+                     <rect x="120" y="360" width="420" height="90" fill="#323232"/>
+                     <rect x="180" y="270" width="360" height="90" fill="#5A5A5A"/>
+                     <rect x="240" y="180" width="300" height="90" fill="#A6A6A6"/>
+                     <rect x="300" y="90" width="240" height="90" fill="#F5F5F5"/>`,
+                    `<rect width="600" height="600" fill="#0B0B0B"/>
+                     <rect x="260" y="60" width="80" height="480" fill="#F5F5F5"/>
+                     <rect x="60" y="260" width="480" height="80" fill="#F5F5F5"/>
+                     <rect x="260" y="260" width="80" height="80" fill="#0B0B0B"/>`,
+                    `<defs><radialGradient id="g13" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="60%" stop-color="#555555"/><stop offset="100%" stop-color="#090909"/></radialGradient></defs>
+                     <rect width="600" height="600" fill="#090909"/>
+                     <circle cx="300" cy="300" r="210" fill="url(#g13)"/>
+                     <rect x="0" y="300" width="600" height="300" fill="#090909" opacity="0.88"/>
+                     <line x1="60" y1="300" x2="540" y2="300" stroke="#F5F5F5" stroke-width="1"/>`,
+                    `<rect width="600" height="600" fill="#101010"/>
+                     <rect x="75" y="75" width="450" height="450" fill="none" stroke="#F5F5F5" stroke-width="1.5"/>
+                     <rect x="145" y="145" width="310" height="310" fill="#F5F5F5"/>
+                     <rect x="215" y="215" width="170" height="170" fill="#090909"/>
+                     <circle cx="300" cy="300" r="28" fill="#F5F5F5"/>`,
+                    `<rect width="600" height="600" fill="#080808"/>
+                     <polygon points="90,520 300,80 510,520" fill="#F4F4F4"/>
+                     <polygon points="210,520 300,320 390,520" fill="#080808"/>`,
+                    `<rect width="600" height="600" fill="#0C0C0C"/>
+                     <path d="M120 120 H480 V240 H240 V360 H480 V480 H120 V360 H360 V240 H120 Z" fill="#F5F5F5" opacity="0.94"/>
+                     <circle cx="180" cy="420" r="24" fill="#0C0C0C"/>`
+                ];
+
+                return compositions.map((svgBody, idx) => ({
+                    filename: EXPECTED_FILENAMES[idx],
+                    src: svgToDataUri(svgBody)
+                }));
+            }
+
+            const defaultItems = buildDefaultArtworks();
+            let galleryItems = defaultItems.map(item => ({ ...item }));
+            let currentPage = 'gallery';
+            let currentLightboxIndex = 0;
+            let revealObserver = null;
+            let toastTimer = null;
+
+            // Состояние 3D-карусели
+            let carouselCards = [];
+            let carouselDots = [];
+            let carouselTarget = 0;
+            let carouselCurrent = 0;
+            let carouselActiveIdx = 0;
+            let carouselSnapTimer = null;
+            let carouselRafStarted = false;
+            let cachedCardSize = 360;
+            let cachedIsMobile = false;
+
+            // Состояние перетаскивания (мышь и тач)
+            let isDraggingCarousel = false;
+            let dragStartX = 0;
+            let dragStartY = 0;
+            let dragStartTarget = 0;
+            let dragMoved = false;
+            let dragAxisLocked = null;
+            let lastDragX = 0;
+            let dragVelocity = 0;
+
+            /* ---------------------------------------------------------
+               2. DOM-ЭЛЕМЕНТЫ
+               --------------------------------------------------------- */
+            const pageGallery = document.getElementById('page-gallery');
+            const pageAbout = document.getElementById('page-about');
+            const navGallery = document.getElementById('nav-gallery');
+            const navAbout = document.getElementById('nav-about');
+            const brandHome = document.getElementById('brand-home');
+            const carouselViewport = document.getElementById('carousel-viewport');
+            const carouselStage = document.getElementById('carousel-stage');
+            const carouselPrevBtn = document.getElementById('carousel-prev');
+            const carouselNextBtn = document.getElementById('carousel-next');
+            const carouselCounterEl = document.getElementById('carousel-counter');
+            const carouselDotsEl = document.getElementById('carousel-dots');
+            const toastEl = document.getElementById('toast');
+            const copyButtons = document.querySelectorAll('.copy-icon-btn');
+
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lb-img');
+            const lbCounter = document.getElementById('lb-counter');
+            const lbClose = document.getElementById('lb-close');
+            const lbPrev = document.getElementById('lb-prev');
+            const lbNext = document.getElementById('lb-next');
+
+            /* ---------------------------------------------------------
+               3. ТОСТ-УВЕДОМЛЕНИЯ
+               --------------------------------------------------------- */
+            function showToast(message) {
+                if (!toastEl) return;
+                toastEl.textContent = message;
+                toastEl.classList.add('is-visible');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('is-visible');
+                }, 2400);
+            }
+
+            /* ---------------------------------------------------------
+               4. ПЛАВНОЕ ПОЯВЛЕНИЕ ЭЛЕМЕНТОВ ПРИ ПРОКРУТКЕ
+               --------------------------------------------------------- */
+            function observeReveals(scope) {
+                const root = scope || document;
+                const elements = root.querySelectorAll('.reveal');
+                if (!elements.length) return;
+
+                if (!('IntersectionObserver' in window)) {
+                    elements.forEach(el => el.classList.add('is-visible'));
+                    return;
+                }
+
+                if (revealObserver) {
+                    revealObserver.disconnect();
+                }
+
+                revealObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.04, rootMargin: '0px 0px -10px 0px' });
+
+                elements.forEach(el => {
+                    if (!el.classList.contains('is-visible')) {
+                        revealObserver.observe(el);
+                    }
+                });
+
+                requestAnimationFrame(() => {
+                    const vh = window.innerHeight || document.documentElement.clientHeight;
+                    elements.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < vh * 1.15) {
+                            el.classList.add('is-visible');
+                        }
+                    });
+                });
+            }
+
+            /* ---------------------------------------------------------
+               5. ПЛАВНОЕ SPA-ПЕРЕКЛЮЧЕНИЕ МЕЖДУ СТРАНИЦАМИ
+               --------------------------------------------------------- */
+            function switchPage(targetPage) {
+                if (targetPage === currentPage) return;
+
+                const outgoing = currentPage === 'gallery' ? pageGallery : pageAbout;
+                const incoming = targetPage === 'gallery' ? pageGallery : pageAbout;
+                currentPage = targetPage;
+
+                navGallery.classList.toggle('is-active', targetPage === 'gallery');
+                navAbout.classList.toggle('is-active', targetPage === 'about');
+
+                if (targetPage === 'gallery') {
+                    navGallery.setAttribute('aria-current', 'page');
+                    navAbout.removeAttribute('aria-current');
+                } else {
+                    navAbout.setAttribute('aria-current', 'page');
+                    navGallery.removeAttribute('aria-current');
+                }
+
+                outgoing.classList.remove('is-entering');
+                outgoing.classList.add('is-leaving');
+
+                setTimeout(() => {
+                    outgoing.classList.add('is-hidden');
+                    outgoing.classList.remove('is-leaving');
+
+                    incoming.classList.remove('is-hidden');
+                    incoming.classList.remove('is-entering');
+                    void incoming.offsetWidth;
+                    incoming.classList.add('is-entering');
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    observeReveals(incoming);
+                    if (targetPage === 'gallery') {
+                        measureCarousel();
+                    }
+                    bindCursorTargets();
+                }, 260);
+            }
+
+            navGallery.addEventListener('click', () => switchPage('gallery'));
+            navAbout.addEventListener('click', () => switchPage('about'));
+            brandHome.addEventListener('click', () => switchPage('gallery'));
+
+            /* ---------------------------------------------------------
+               6. РЕНДЕР И ФИЗИКА 3D-КАРУСЕЛИ (КОЛЁСИКО + СВАЙПЫ)
+               --------------------------------------------------------- */
+            function mod(n, m) {
+                return ((n % m) + m) % m;
+            }
+
+            function measureCarousel() {
+                if (!carouselViewport) return;
+                const stageW = carouselViewport.clientWidth || window.innerWidth;
+                const stageH = carouselViewport.clientHeight || 400;
+                cachedIsMobile = stageW < 640;
+                cachedCardSize = cachedIsMobile
+                    ? Math.min(stageW * 0.72, stageH * 0.86, 300)
+                    : Math.min(stageW * 0.34, stageH * 0.86, 400);
+
+                carouselCards.forEach(card => {
+                    card.style.width = `${cachedCardSize}px`;
+                    card.style.height = `${cachedCardSize}px`;
+                });
+            }
+
+            function scheduleCarouselSnap(delay) {
+                clearTimeout(carouselSnapTimer);
+                carouselSnapTimer = setTimeout(() => {
+                    if (!isDraggingCarousel) {
+                        carouselTarget = Math.round(carouselTarget);
+                    }
+                }, delay || 150);
+            }
+
+            function rotateCarouselBy(step) {
+                if (!galleryItems.length) return;
+                clearTimeout(carouselSnapTimer);
+                carouselTarget = Math.round(carouselTarget) + step;
+            }
+
+            function rotateCarouselToIndex(index) {
+                const total = galleryItems.length;
+                if (!total) return;
+                clearTimeout(carouselSnapTimer);
+                const currentMod = mod(carouselCurrent, total);
+                let diff = index - currentMod;
+                if (diff > total / 2) diff -= total;
+                if (diff < -total / 2) diff += total;
+                carouselTarget = Math.round(carouselCurrent + diff);
+            }
+
+            function updateCarouselIndicators() {
+                const total = galleryItems.length;
+                if (!total) return;
+
+                if (carouselCounterEl) {
+                    const cur = String(carouselActiveIdx + 1).padStart(2, '0');
+                    const tot = String(total).padStart(2, '0');
+                    carouselCounterEl.textContent = `${cur} / ${tot}`;
+                }
+
+                carouselDots.forEach((dot, idx) => {
+                    const active = idx === carouselActiveIdx;
+                    dot.classList.toggle('is-active', active);
+                    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+            }
+
+            function tickCarousel() {
+                const total = galleryItems.length;
+                if (total && carouselCards.length === total && currentPage === 'gallery') {
+                    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    const ease = isDraggingCarousel ? 0.28 : (reduced ? 1 : 0.11);
+                    carouselCurrent += (carouselTarget - carouselCurrent) * ease;
+
+                    if (!isDraggingCarousel && Math.abs(carouselTarget - carouselCurrent) < 0.0006) {
+                        carouselCurrent = carouselTarget;
+                    }
+
+                    const activeIdx = mod(Math.round(carouselCurrent), total);
+                    if (activeIdx !== carouselActiveIdx) {
+                        carouselActiveIdx = activeIdx;
+                        updateCarouselIndicators();
+                    }
+
+                    const cardSize = cachedCardSize;
+                    const spread = cachedIsMobile ? cardSize * 0.84 : cardSize * 0.76;
+                    const depthStep = cachedIsMobile ? 95 : 135;
+                    const rotStep = cachedIsMobile ? 18 : 23;
+
+                    for (let i = 0; i < total; i++) {
+                        const card = carouselCards[i];
+                        let offset = mod(i - carouselCurrent, total);
+                        if (offset > total / 2) offset -= total;
+
+                        const abs = Math.abs(offset);
+                        if (abs > 3.6) {
+                            card.style.opacity = '0';
+                            card.style.visibility = 'hidden';
+                            card.style.pointerEvents = 'none';
+                            card.classList.remove('is-center');
+                            continue;
+                        }
+
+                        const sign = offset < 0 ? -1 : 1;
+                        const curvePull = Math.pow(abs, 1.32) * (cardSize * 0.065);
+                        const tx = offset * spread - sign * curvePull;
+                        const tz = -abs * depthStep;
+                        const ry = Math.max(-52, Math.min(52, -offset * rotStep));
+                        const sc = Math.max(0.54, 1 - abs * 0.16);
+                        const op = Math.max(0, 1 - Math.pow(abs / 3.55, 1.35));
+                        const bright = Math.max(0.32, 1 - abs * 0.24);
+                        const isCenter = abs < 0.35;
+
+                        card.style.visibility = 'visible';
+                        card.style.pointerEvents = op > 0.12 ? 'auto' : 'none';
+                        card.style.opacity = op.toFixed(3);
+                        card.style.zIndex = String(Math.round(100 - abs * 10));
+                        card.style.transform = `translate3d(-50%, -50%, 0) translate3d(${tx.toFixed(1)}px, 0px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+                        card.style.filter = isCenter ? 'none' : `brightness(${bright.toFixed(2)})`;
+                        card.classList.toggle('is-center', isCenter);
+                    }
+                }
+
+                requestAnimationFrame(tickCarousel);
+            }
+
+            function renderGallery() {
+                carouselStage.innerHTML = '';
+                carouselDotsEl.innerHTML = '';
+                carouselCards = [];
+                carouselDots = [];
+                carouselTarget = 0;
+                carouselCurrent = 0;
+                carouselActiveIdx = 0;
+
+                galleryItems.forEach((item, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'carousel-card';
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('aria-label', `Работа ${index + 1}`);
+
+                    const img = document.createElement('img');
+                    img.src = item.src;
+                    img.alt = `Работа ${index + 1}`;
+                    img.loading = 'eager';
+                    img.decoding = 'async';
+                    img.draggable = false;
+
+                    card.appendChild(img);
+
+                    card.addEventListener('click', () => {
+                        if (dragMoved) return;
+                        const total = galleryItems.length;
+                        let offset = mod(index - carouselCurrent, total);
+                        if (offset > total / 2) offset -= total;
+
+                        if (Math.abs(offset) < 0.35) {
+                            openLightbox(index);
+                        } else {
+                            rotateCarouselToIndex(index);
+                        }
+                    });
+
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openLightbox(index);
+                        }
+                    });
+
+                    carouselStage.appendChild(card);
+                    carouselCards.push(card);
+
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'carousel-dot';
+                    dot.setAttribute('role', 'tab');
+                    dot.setAttribute('aria-label', `Перейти к работе ${index + 1}`);
+                    dot.addEventListener('click', () => rotateCarouselToIndex(index));
+                    carouselDotsEl.appendChild(dot);
+                    carouselDots.push(dot);
+                });
+
+                measureCarousel();
+                updateCarouselIndicators();
+                observeReveals(pageGallery);
+                bindCursorTargets();
+
+                if (!carouselRafStarted) {
+                    carouselRafStarted = true;
+                    requestAnimationFrame(tickCarousel);
+                }
+            }
+
+            window.addEventListener('wheel', (e) => {
+                if (currentPage !== 'gallery' || lightbox.classList.contains('is-open')) return;
+                if (!galleryItems.length) return;
+
+                e.preventDefault();
+
+                let delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+                if (e.deltaMode === 1) delta *= 32;
+                else if (e.deltaMode === 2) delta *= 300;
+
+                const step = Math.max(-2.4, Math.min(2.4, delta / 115));
+                carouselTarget += step;
+                scheduleCarouselSnap(150);
+            }, { passive: false });
+
+            carouselPrevBtn.addEventListener('click', () => rotateCarouselBy(-1));
+            carouselNextBtn.addEventListener('click', () => rotateCarouselBy(1));
+
+            carouselViewport.addEventListener('mousedown', (e) => {
+                if (e.button !== 0 || !galleryItems.length) return;
+                isDraggingCarousel = true;
+                dragMoved = false;
+                dragStartX = e.clientX;
+                lastDragX = e.clientX;
+                dragStartTarget = carouselTarget;
+                dragVelocity = 0;
+                clearTimeout(carouselSnapTimer);
+                carouselViewport.classList.add('is-dragging');
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDraggingCarousel) return;
+                const dx = e.clientX - dragStartX;
+                if (Math.abs(dx) > 6) dragMoved = true;
+
+                const dragScale = Math.max(180, cachedCardSize * 0.72);
+                carouselTarget = dragStartTarget - dx / dragScale;
+                dragVelocity = (lastDragX - e.clientX) / dragScale;
+                lastDragX = e.clientX;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (!isDraggingCarousel) return;
+                isDraggingCarousel = false;
+                carouselViewport.classList.remove('is-dragging');
+                carouselTarget = Math.round(carouselTarget + dragVelocity * 3.4);
+                setTimeout(() => { dragMoved = false; }, 30);
+            });
+
+            carouselViewport.addEventListener('touchstart', (e) => {
+                if (!e.touches || !e.touches.length || !galleryItems.length) return;
+                dragStartX = e.touches[0].clientX;
+                dragStartY = e.touches[0].clientY;
+                lastDragX = dragStartX;
+                dragStartTarget = carouselTarget;
+                dragMoved = false;
+                dragAxisLocked = null;
+                dragVelocity = 0;
+                clearTimeout(carouselSnapTimer);
+            }, { passive: true });
+
+            carouselViewport.addEventListener('touchmove', (e) => {
+                if (!e.touches || !e.touches.length) return;
+                const x = e.touches[0].clientX;
+                const y = e.touches[0].clientY;
+                const dx = x - dragStartX;
+                const dy = y - dragStartY;
+
+                if (!dragAxisLocked && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+                    dragAxisLocked = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+                }
+
+                if (dragAxisLocked === 'x') {
+                    e.preventDefault();
+                    isDraggingCarousel = true;
+                    dragMoved = true;
+                    const dragScale = Math.max(160, cachedCardSize * 0.75);
+                    carouselTarget = dragStartTarget - dx / dragScale;
+                    dragVelocity = (lastDragX - x) / dragScale;
+                    lastDragX = x;
+                }
+            }, { passive: false });
+
+            carouselViewport.addEventListener('touchend', () => {
+                if (isDraggingCarousel) {
+                    isDraggingCarousel = false;
+                    carouselTarget = Math.round(carouselTarget + dragVelocity * 3.8);
+                    setTimeout(() => { dragMoved = false; }, 40);
+                }
+                dragAxisLocked = null;
+            }, { passive: true });
+
+            window.addEventListener('resize', measureCarousel);
+
+            /* ---------------------------------------------------------
+               7. УМНАЯ ПОДГРУЗКА ФОТО (КОРЕНЬ ИЛИ ПОДПАПКА С ФОТО)
+               --------------------------------------------------------- */
+            function probeImage(url) {
+                return new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => resolve(url);
+                    img.onerror = () => resolve(null);
+                    img.src = url;
+                });
+            }
+
+            async function loadFromFolder(folder) {
+                const results = await Promise.all(
+                    EXPECTED_FILENAMES.map(async (name) => {
+                        const lower = await probeImage(`${folder}${name}`);
+                        if (lower) return { filename: name, src: lower };
+                        const upperName = name.replace(/\.jpg$/i, '.JPG');
+                        if (upperName !== name) {
+                            const upper = await probeImage(`${folder}${upperName}`);
+                            if (upper) return { filename: upperName, src: upper };
+                        }
+                        return null;
+                    })
+                );
+                const foundCount = results.filter(Boolean).length;
+                return { foundCount, results };
+            }
+
+            async function trySilentLocalPreload() {
+                if (
+                    window.location.protocol === 'blob:' ||
+                    window.location.protocol === 'data:' ||
+                    window.location.protocol === 'about:'
+                ) {
+                    return;
+                }
+
+                const candidateFolders = [
+                    './',
+                    './photos_all_736x736/',
+                    './photos/',
+                    './images/',
+                    './img/'
+                ];
+
+                for (const folder of candidateFolders) {
+                    if (folder !== './') {
+                        const sample = [EXPECTED_FILENAMES[0], EXPECTED_FILENAMES[5], EXPECTED_FILENAMES[15]];
+                        const checks = await Promise.all(
+                            sample.map(async (name) => {
+                                return (await probeImage(`${folder}${name}`)) ||
+                                       (await probeImage(`${folder}${name.replace(/\.jpg$/i, '.JPG')}`));
+                            })
+                        );
+                        if (!checks.some(Boolean)) continue;
+                    }
+
+                    const { foundCount, results } = await loadFromFolder(folder);
+                    if (foundCount > 0) {
+                        galleryItems = results.map((item, idx) => item || defaultItems[idx]);
+                        carouselCards.forEach((card, idx) => {
+                            const imgEl = card.querySelector('img');
+                            if (imgEl && galleryItems[idx]) {
+                                imgEl.src = galleryItems[idx].src;
+                            }
+                        });
+                        if (lightbox.classList.contains('is-open') && galleryItems[currentLightboxIndex]) {
+                            lbImg.src = galleryItems[currentLightboxIndex].src;
+                        }
+                        return;
+                    }
+                }
+            }
+
+            /* ---------------------------------------------------------
+               8. БЕЗОПАСНОЕ КОПИРОВАНИЕ ССЫЛОК
+               --------------------------------------------------------- */
+            copyButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const textToCopy = btn.getAttribute('data-copy');
+                    if (!textToCopy) return;
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = textToCopy;
+                        ta.setAttribute('readonly', '');
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        showToast('Скопировано');
+                    } catch (err) {
+                        showToast(textToCopy);
+                    }
+                });
+            });
+
+            /* ---------------------------------------------------------
+               9. ПОЛНОЭКРАННЫЙ ЛАЙТБОКС + СВАЙПЫ + КЛАВИАТУРА
+               --------------------------------------------------------- */
+            function updateLightbox() {
+                const item = galleryItems[currentLightboxIndex];
+                if (!item) return;
+
+                lbImg.style.opacity = '0.25';
+                setTimeout(() => {
+                    lbImg.src = item.src;
+                    lbImg.onload = () => { lbImg.style.opacity = '1'; };
+                    if (lbImg.complete) {
+                        lbImg.style.opacity = '1';
+                    }
+                }, 70);
+
+                const cur = String(currentLightboxIndex + 1).padStart(2, '0');
+                const tot = String(galleryItems.length).padStart(2, '0');
+                lbCounter.textContent = `${cur} / ${tot}`;
+            }
+
+            function openLightbox(index) {
+                currentLightboxIndex = index;
+                updateLightbox();
+                lightbox.classList.add('is-open');
+                lightbox.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('is-open');
+                lightbox.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            function stepLightbox(dir) {
+                if (!galleryItems.length) return;
+                currentLightboxIndex = (currentLightboxIndex + dir + galleryItems.length) % galleryItems.length;
+                rotateCarouselToIndex(currentLightboxIndex);
+                updateLightbox();
+            }
+
+            lbClose.addEventListener('click', closeLightbox);
+            lbPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
+            lbNext.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('is-open')) {
+                    if (e.key === 'Escape') closeLightbox();
+                    else if (e.key === 'ArrowLeft') stepLightbox(-1);
+                    else if (e.key === 'ArrowRight') stepLightbox(1);
+                    return;
+                }
+
+                if (currentPage === 'gallery') {
+                    if (e.key === 'ArrowLeft') rotateCarouselBy(-1);
+                    else if (e.key === 'ArrowRight') rotateCarouselBy(1);
+                }
+            });
+
+            let touchStartX = 0;
+            lightbox.addEventListener('touchstart', (e) => {
+                if (e.changedTouches && e.changedTouches.length) {
+                    touchStartX = e.changedTouches[0].clientX;
+                }
+            }, { passive: true });
+
+            lightbox.addEventListener('touchend', (e) => {
+                if (!e.changedTouches || !e.changedTouches.length) return;
+                const deltaX = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(deltaX) > 48) {
+                    stepLightbox(deltaX < 0 ? 1 : -1);
+                }
+            }, { passive: true });
+
+            /* ---------------------------------------------------------
+               10. КАСТОМНЫЙ КУРСОР И МЯГКОЕ СВЕЧЕНИЕ (ДЕСКТОП)
+               --------------------------------------------------------- */
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorRing = document.getElementById('cursor-ring');
+            const ambientGlow = document.getElementById('ambient-glow');
+            let mouseX = -100, mouseY = -100;
+            let ringX = -100, ringY = -100;
+            let cursorActive = false;
+
+            function bindCursorTargets() {
+                const targets = document.querySelectorAll('a, button, [role="button"]');
+                targets.forEach(el => {
+                    if (el.dataset.cursorBound) return;
+                    el.dataset.cursorBound = '1';
+                    el.addEventListener('mouseenter', () => cursorRing.classList.add('is-hover'));
+                    el.addEventListener('mouseleave', () => cursorRing.classList.remove('is-hover'));
+                });
+            }
+
+            function initPointerEffects() {
+                const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!finePointer || reduced) return;
+
+                document.addEventListener('mousemove', (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    cursorDot.style.left = mouseX + 'px';
+                    cursorDot.style.top = mouseY + 'px';
+                    ambientGlow.style.transform = `translate3d(${mouseX - 320}px, ${mouseY - 320}px, 0)`;
+
+                    if (!cursorActive) {
+                        cursorActive = true;
+                        ringX = mouseX;
+                        ringY = mouseY;
+                        cursorDot.style.opacity = '1';
+                        cursorRing.style.opacity = '1';
+                        ambientGlow.style.opacity = '1';
+                    }
+                });
+
+                document.addEventListener('mouseleave', () => {
+                    cursorActive = false;
+                    cursorDot.style.opacity = '0';
+                    cursorRing.style.opacity = '0';
+                    ambientGlow.style.opacity = '0';
+                });
+
+                function tick() {
+                    ringX += (mouseX - ringX) * 0.16;
+                    ringY += (mouseY - ringY) * 0.16;
+                    cursorRing.style.left = ringX + 'px';
+                    cursorRing.style.top = ringY + 'px';
+                    requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+            }
+
+            /* ---------------------------------------------------------
+               11. ИНИЦИАЛИЗАЦИЯ
+               --------------------------------------------------------- */
+            try {
+                renderGallery();
+                initPointerEffects();
+                bindCursorTargets();
+                trySilentLocalPreload();
+            } catch (err) {
+                console.error('Ошибка инициализации портфолио:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
